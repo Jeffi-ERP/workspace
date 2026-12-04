@@ -6,7 +6,9 @@
 .github/workflows/merge.yml
 .github/workflows/pr-checks.yml
 .github/workflows/pr-gate.yml
+CLAUDE.md
 LICENSE
+docs/CODE_STYLE.md
 oss/assemble.mjs
 oss/checks.mjs
 oss/promote.mjs

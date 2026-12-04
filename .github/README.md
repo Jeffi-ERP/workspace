@@ -31,6 +31,7 @@ Then follow [Set up the workspace](https://github.com/Jeffi-ERP/.github/blob/mai
 
 | Stage | Check | Command (from the workspace root) |
 |---|---|---|
+| PR checks (after `ok-to-test`) | Conventions | `node scripts/check-conventions.mjs --repo workspace` |
 | PR checks (after `ok-to-test`) | Type check (everything) | `npx tsc --noEmit` |
 | PR checks (after `ok-to-test`) | Admin API manifest | `npm run cli:check` |
 | PR checks (after `ok-to-test`) | API test mirror | `node scripts/check-api-test-mirror.mjs` |
