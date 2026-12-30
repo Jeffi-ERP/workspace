@@ -1,4 +1,4 @@
-<!-- Managed from AloysJehwin/Jeffi_Stores (oss/templates); edits here are overwritten by the next export. -->
+<!-- Managed from AloysJehwin/Jeffi_Stores (infra/oss/templates); edits here are overwritten by the next export. -->
 <p align="center"><a href="https://github.com/Jeffi-ERP"><img src="https://raw.githubusercontent.com/Jeffi-ERP/.github/main/assets/jeffi-erp-logo.svg" width="64" alt="Jeffi ERP"></a></p>
 
 # workspace
@@ -24,19 +24,19 @@ npm run setup -- --creds offline       # clones every Jeffi ERP repo, then the d
 3. When both pass, a maintainer squash-merges it. The merge runs pre-build and build, then waits for a maintainer to approve the promotion.
 4. After approval the change is opened as a pull request on [AloysJehwin/Jeffi_Stores](https://github.com/AloysJehwin/Jeffi_Stores) and ships with a later release. While an earlier change from this repo is still open there, it joins that pull request as its own commit, author kept, and the review starts again. The export from that release brings it back here.
 
-`.github/`, `LICENSE`, `docs/CODE_STYLE.md` and the code map in `graphify-out/` (and `oss/` and `CLAUDE.md` in workspace) come from AloysJehwin/Jeffi_Stores, and Guard rejects pull requests that change them. Open an issue for those instead.
+`.github/`, `LICENSE`, `infra/docs/CODE_STYLE.md` and the code map in `graphify-out/` (and `oss/` and `CLAUDE.md` in workspace) come from AloysJehwin/Jeffi_Stores, and Guard rejects pull requests that change them. Open an issue for those instead.
 
 ## Checks
 
 | Stage | Check | Command (from the workspace root) |
 |---|---|---|
-| PR checks (after `ok-to-test`) | Conventions | `node scripts/check-conventions.mjs --repo workspace` |
-| PR checks (after `ok-to-test`) | Type check (everything) | `npx tsc --noEmit` |
+| PR checks (after `ok-to-test`) | Conventions | `node infra/scripts/check-conventions.mjs --repo workspace` |
+| PR checks (after `ok-to-test`) | Type check (everything) | `npx tsc --noEmit -p infra/tsconfig.json` |
 | PR checks (after `ok-to-test`) | Admin API manifest | `npm run cli:check` |
-| PR checks (after `ok-to-test`) | API test mirror | `node scripts/check-api-test-mirror.mjs` |
-| Pre-build (after merge) | Type check (everything) | `npx tsc --noEmit` |
+| PR checks (after `ok-to-test`) | API test mirror | `node infra/scripts/check-api-test-mirror.mjs` |
+| Pre-build (after merge) | Type check (everything) | `npx tsc --noEmit -p infra/tsconfig.json` |
 | Pre-build (after merge) | Admin API manifest | `npm run cli:check` |
-| Build (after merge) | Unit tests · store-core | `npx vitest run --project store-core` |
+| Build (after merge) | Unit tests · store-core | `npx vitest run --config infra/vitest.config.ts --project store-core` |
 | Build (after merge) | Build · controller | `npm run build:controller` |
 
 Run a stage locally from the workspace root: `node oss/checks.mjs workspace pr`.

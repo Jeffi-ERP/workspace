@@ -1,4 +1,4 @@
-# Written by the export from AloysJehwin/Jeffi_Stores; edits are overwritten. Change them there (oss/).
+# Written by the export from AloysJehwin/Jeffi_Stores; edits are overwritten. Change them there (infra/oss/).
 .github/CODEOWNERS
 .github/README.md
 .github/managed-files.txt
@@ -8,7 +8,7 @@
 .github/workflows/pr-gate.yml
 CLAUDE.md
 LICENSE
-docs/CODE_STYLE.md
+infra/docs/CODE_STYLE.md
 oss/assemble.mjs
 oss/checks.mjs
 oss/promote.mjs
